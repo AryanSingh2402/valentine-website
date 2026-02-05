@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: #ff2f6e;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Main Card */
+.box {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    width: 360px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: pop 1s ease;
+    z-index: 10;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    color: #ff2f6e;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #444;
+    font-size: 16px;
+}
+
+/* Quote */
+#quote {
+    font-size: 15px;
+    font-style: italic;
+    margin: 20px 0;
+    color: #ff4f7a;
+}
+
+/* Buttons */
+button {
+    padding: 12px 28px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#yes {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255,65,108,0.5);
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #eee;
+    color: #555;
+    position: relative;
+}
+
+/* Message */
+#message {
+    margin-top: 25px;
+    font-size: 20px;
+    color: #ff2f6e;
+    display: none;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Hey My Love ❤️</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div id="quote">“You are my favorite notification.” 💌</div>
+
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😢</button>
+
+    <div id="message">Yayyy! See you on Valentine’s Day 💘🥰</div>
+</div>
+
+<script>
+// Quotes
+const quotes = [
+    "“Every love story is beautiful, but ours is my favorite.” 💕",
+    "“You’re the reason my heart smiles.” 😊❤️",
+    "“I fell for you, and I’m still falling.” 💘",
+    "“With you, every day feels like Valentine’s Day.” 🌹",
+    "“You + Me = Forever.” ♾️💖"
+];
+
+let quoteIndex = 0;
+setInterval(() => {
+    document.getElementById("quote").innerText = quotes[quoteIndex];
+    quoteIndex = (quoteIndex + 1) % quotes.length;
+}, 3000);
+
+// Yes button
+function yesClick() {
+    document.getElementById("message").style.display = "block";
+    for (let i = 0; i < 20; i++) createHeart();
+}
+
+// No button escape
+function moveNo() {
+    const btn = document.getElementById("no");
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 300 - 150;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>
